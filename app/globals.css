@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  [data-theme="light"] {
+    --c-cream: 247 241 232;
+    --c-beige: 237 227 210;
+    --c-peach: 232 201 168;
+    --c-clay: 201 155 122;
+    --c-bark: 107 74 43;
+    --c-chai: 62 42 24;
+    --c-ink: 26 20 16;
+    --c-saffron: 232 159 76;
+    --c-nawabi: 168 83 59;
+    --c-rose: 217 140 126;
+    --c-gold: 201 162 103;
+
+    --bg: rgb(var(--c-cream));
+    --ink: rgb(var(--c-ink));
+    --scroll-track: rgb(var(--c-cream));
+    --scroll-thumb: rgb(var(--c-clay));
+    --selection-bg: rgb(var(--c-clay));
+    --selection-fg: rgb(var(--c-cream));
+  }
+
+  [data-theme="dark"] {
+    --c-cream: 20 16 12;
+    --c-beige: 30 23 17;
+    --c-peach: 232 201 168;
+    --c-clay: 201 155 122;
+    --c-bark: 184 153 104;
+    --c-chai: 244 232 210;
+    --c-ink: 244 232 210;
+    --c-saffron: 232 159 76;
+    --c-nawabi: 196 110 84;
+    --c-rose: 217 140 126;
+    --c-gold: 201 162 103;
+
+    --bg: rgb(var(--c-cream));
+    --ink: rgb(var(--c-ink));
+    --scroll-track: rgb(var(--c-cream));
+    --scroll-thumb: rgb(var(--c-bark));
+    --selection-bg: rgb(var(--c-saffron));
+    --selection-fg: #1A1410;
+
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-feature-settings: "ss01", "kern";
+    transition: background-color 600ms ease, color 600ms ease;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scroll-track);
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-editorial px-6 sm:px-8 lg:px-14 2xl:px-20;
+  }
+
+  .eyebrow {
+    @apply text-[11px] sm:text-xs uppercase tracking-widest2 font-sans text-bark/70;
+  }
+
+  .heading-display {
+    @apply font-serif font-medium text-chai leading-[1.05] tracking-tight;
+  }
+
+  .btn-line {
+    @apply relative inline-flex items-center gap-3 font-sans text-sm tracking-[0.18em] uppercase text-chai transition-colors duration-500 ease-out;
+  }
+
+  .btn-line::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-px w-full bg-chai/40 transition-all duration-500 ease-out;
+  }
+
+  .btn-line:hover::after {
+    @apply bg-chai;
+  }
+
+  .btn-solid {
+    @apply inline-flex items-center justify-center rounded-full bg-chai px-7 py-3.5 font-sans text-[12px] tracking-[0.22em] uppercase text-cream transition-all duration-500 ease-out hover:bg-ink;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-chai/60 px-7 py-3.5 font-sans text-[12px] tracking-[0.22em] uppercase text-chai transition-all duration-500 ease-out hover:border-chai hover:bg-chai hover:text-cream;
+  }
+
+  .divider-dot {
+    @apply mx-auto block h-1 w-1 rounded-full bg-clay/60;
+  }
+
+  .hindi-hand {
+    font-family: "Kalam", "Tiro Devanagari Hindi", cursive;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+
+  .hindi-hand-light {
+    font-family: "Kalam", "Tiro Devanagari Hindi", cursive;
+    font-weight: 400;
+  }
+
+  .paper-grain {
+    background-image:
+      radial-gradient(rgba(107, 74, 43, 0.08) 1px, transparent 1px),
+      radial-gradient(rgba(107, 74, 43, 0.05) 1px, transparent 1px);
+    background-size: 18px 18px, 9px 9px;
+    background-position: 0 0, 4px 4px;
+  }
+
+  [data-theme="dark"] .paper-grain {
+    background-image:
+      radial-gradient(rgba(232, 201, 168, 0.07) 1px, transparent 1px),
+      radial-gradient(rgba(232, 201, 168, 0.04) 1px, transparent 1px);
+  }
+}
+
+@layer utilities {
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(0.5deg); }
+  }
+  .animate-drift {
+    animation: drift 7s ease-in-out infinite;
+  }
+
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    50% { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(-28px) scaleX(1.4); }
+  }
+  .animate-steam {
+    animation: steam 3.5s ease-out infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 38s linear infinite;
+  }
+}
